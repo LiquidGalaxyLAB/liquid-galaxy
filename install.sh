@@ -114,7 +114,7 @@ done
 
 printf -v LG_FRAMES "%s " "${array[@]}"
 
-if [ $INSTALL_DRIVERS_CHAR == "y" ] || [$INSTALL_DRIVERS_CHAR == "Y" ] ; then
+if [ $INSTALL_DRIVERS_CHAR == "y" ] || [ $INSTALL_DRIVERS_CHAR == "Y" ] ; then
 	
     INSTALL_DRIVERS=true
 
@@ -214,7 +214,7 @@ if [ $INSTALL_DRIVERS == true ] ; then
 
 	sudo apt-get install -yq libfontconfig1:i386 libx11-6:i386 libxrender1:i386 libxext6:i386 libglu1-mesa:i386 libglib2.0-0:i386 libsm6:i386
 	
-    sudo apt-get install nvidia-361
+    sudo apt-get install -y nvidia-361
 
 fi
 
@@ -222,7 +222,7 @@ echo "Installing Google Earth..."
 
 wget -q $EARTH_DEB
 
-sudo dpkg -i google-earth*.deb
+sudo dpkg -i google-earth*.deb || sudo apt-get install -f -y
 rm google-earth*.deb
 
 # OS config tweaks (like disabling idling, hiding launcher bar, ...)
@@ -234,7 +234,7 @@ autologin-user=$LOCAL_USER
 autologin-user-timeout=0
 autologin-session=ubuntu
 EOM
-echo autologin-user=lg >> sudo /etc/lightdm/lightdm.conf
+echo autologin-user=lg | sudo tee -a /etc/lightdm/lightdm.conf > /dev/null
 gsettings set org.gnome.desktop.screensaver idle-activation-enabled false
 gsettings set org.gnome.desktop.session idle-delay 0
 gsettings set org.gnome.desktop.screensaver lock-enabled false
@@ -269,13 +269,12 @@ fi
 
 sudo cp -r $USER_PATH/gnu_linux/home/lg/. $HOME
 
-for file in *; do
-
-    sudo mv "$HOME/dotfiles/$file" "$HOME/dotfiles/.$file"
-
+for file in $HOME/dotfiles/*; do
+    if [ -f "$file" ]; then
+        filename=$(basename "$file")
+        sudo mv "$file" "$HOME/dotfiles/.$filename"
+    fi
 done
-
-sudo cp -r . $HOME
 
 cd - > /dev/null
 
