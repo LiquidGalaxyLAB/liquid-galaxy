@@ -21,10 +21,12 @@ $handle = @fopen("queries.txt", "r");
 if ($handle) {
   while (!feof($handle)) {
     $buffer = fgets($handle);
-    if (substr_count($buffer, $delimiter) == 2) {
+    if ($buffer && substr_count($buffer, $delimiter) == 2) {
       list($planet, $name, $query) = explode($delimiter, $buffer);
       $planet = explode('/', $planet)[0]; // tmp subcategories
-      $queries[$planet][] = array(trim($name), trim($query));
+      if (isset($queries[$planet])) {
+        $queries[$planet][] = array(trim($name), trim($query));
+      }
     }
   }
   fclose($handle);
@@ -39,9 +41,14 @@ $FILE_FILTER = '*.km[l|z]';
 $kml_files = array('earth' => array(), 'moon' => array(), 'mars' => array(), 'layers' => array());
 foreach (array_keys($kml_files) as $planet) {
   $planet_kml_path = $KML_SYS_PATH . $planet . "/" . $FILE_FILTER;
-  foreach (glob($planet_kml_path) as $file) {
-    $basename = str_replace('_', ' ', explode('.', basename($file)));
-    $kml_files[$planet][$basename[0]] = str_replace($KML_SYS_PATH, $KML_SERVER_BASE, $file);
+  $files = glob($planet_kml_path);
+  if ($files !== false) {
+    foreach ($files as $file) {
+      $basename = str_replace('_', ' ', explode('.', basename($file)));
+      if (isset($basename[0])) {
+        $kml_files[$planet][$basename[0]] = str_replace($KML_SYS_PATH, $KML_SERVER_BASE, $file);
+      }
+    }
   }
 }
 
@@ -153,7 +160,6 @@ $existing_kml_url_list = array_values(getKmlListUrls($kml_data_file));
           <?php ++$i; } ?>
           </ul>
         </div>
-        </ul>
       </div>
 
       <div id="categories" class="row">
