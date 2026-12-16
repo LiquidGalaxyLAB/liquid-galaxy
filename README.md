@@ -36,7 +36,7 @@ Get and execute installation file on the target machine (from any user folder):
 
 x64 bits OS might require these additional libraries in order to start Google Earth:
 
-`sudo apt-get install -y libfontconfig1:i386 libx11-6:i386​ libxrender1:i386 libxext6:i386 libglu1-mesa:i386 libglib2.0-0:i386 libsm6:i386`
+`sudo apt-get install -y libfontconfig1:i386 libx11-6:i386 libxrender1:i386 libxext6:i386 libglu1-mesa:i386 libglib2.0-0:i386 libsm6:i386`
 
 **Master:**
 
