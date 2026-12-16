@@ -256,8 +256,6 @@ sudo cp -r $USER_PATH/earth/ $HOME
 
 sudo ln -s $EARTH_FOLDER $HOME/earth/builds/latest
 
-awk '/LD_LIBRARY_PATH/{print "export LC_NUMERIC=en_US.UTF-8"}1' $HOME/earth/builds/latest/googleearth | sudo tee $HOME/earth/builds/latest/googleearth > /dev/null
-
 # Enable solo screen for slaves
 if [ $MASTER != true ]; then
 
